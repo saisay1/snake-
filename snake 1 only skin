@@ -1,0 +1,52 @@
+-- Вставьте этот скрипт в консоль разработчика (F9) или в Command Bar в Studio
+
+local player = game.Players.LocalPlayer -- Ваш персонаж
+local character = player.Character or player.CharacterAdded:Wait()
+
+print("=== ID компонентов аватара ===")
+print("Игрок:", player.Name)
+print("")
+
+-- Проходим по всем объектам персонажа
+for _, item in pairs(character:GetDescendants()) do
+    -- Проверяем разные типы аксессуаров и частей тела
+    if item:IsA("Accessory") then
+        local handle = item:FindFirstChild("Handle")
+        if handle and handle:IsA("MeshPart") then
+            print("Аксессуар:", item.Name)
+            print("  MeshId:", handle.MeshId)
+            print("  TextureID:", handle.TextureID)
+            print("")
+        elseif handle and handle:FindFirstChild("Mesh") then
+            local mesh = handle.Mesh
+            print("Аксессуар:", item.Name)
+            print("  MeshId:", mesh.MeshId)
+            print("  TextureId:", mesh.TextureId)
+            print("")
+        end
+    elseif item:IsA("SpecialMesh") then
+        print("Mesh в", item.Parent.Name)
+        print("  MeshId:", item.MeshId)
+        print("  TextureId:", item.TextureId)
+        print("")
+    elseif item:IsA("MeshPart") then
+        print("MeshPart:", item.Name)
+        print("  MeshId:", item.MeshId)
+        print("  TextureID:", item.TextureID)
+        print("")
+    end
+end
+
+-- Дополнительно: информация о пакете тела
+local humanoid = character:FindFirstChildOfClass("Humanoid")
+if humanoid then
+    local description = humanoid:GetAppliedDescription()
+    print("=== ID пакета тела ===")
+    print("Face:", description.Face)
+    print("Head:", description.Head)
+    print("Torso:", description.Torso)
+    print("LeftArm:", description.LeftArm)
+    print("RightArm:", description.RightArm)
+    print("LeftLeg:", description.LeftLeg)
+    print("RightLeg:", description.RightLeg)
+end
